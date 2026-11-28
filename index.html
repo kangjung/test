@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#7260de">
+  <meta name="description" content="여행 준비의 시작, 짐꾸림. 여행에 맞는 준비물을 추천받고 나만의 체크리스트로 빠짐없이 챙겨 보세요.">
+  <title>짐꾸림 — 가볍게 챙기고, 설레게 떠나요</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-bag" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M9 10v7m6-7v7M8 21v1m8-1v1"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="icon-passport" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="4"/><path d="M8 10h8m-4-4a7 7 0 0 1 0 8 7 7 0 0 1 0-8ZM9 18h6"/></symbol>
+    <symbol id="icon-shirt" viewBox="0 0 24 24"><path d="m8 3-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3ZM20 2v4m-2-2h4M3 18v4m-2-2h4"/></symbol>
+    <symbol id="icon-plug" viewBox="0 0 24 24"><path d="M8 2v5m8-5v5M6 7h12v4a6 6 0 0 1-6 6v5m0-5a6 6 0 0 1-6-6V7Z"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 11h18m-13 4h2m4 0h2"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a17 17 0 0 1 0 18 17 17 0 0 1 0-18Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-tent" viewBox="0 0 24 24"><path d="m10 2 12 19H2L14 2M8 21l4-7 4 7"/></symbol>
+    <symbol id="icon-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V3h8v4M2 12a28 28 0 0 0 20 0m-10 0v4"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="m16 3 5 5M3 21l5-1 13-13a3.5 3.5 0 0 0-5-5L3 15v6Z"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5a2.5 2.5 0 1 1 4.3 1.7c-1 .8-1.8 1-1.8 3.3m0 3v.1"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 8"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 8V2h12v6M6 17H3V8h18v9h-3M6 14h12v8H6v-8Zm11-3h1"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-plane" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4L22 2ZM11 13 22 2"/></symbol>
+  </svg>
+  <a class="skip-link" href="#packing">체크리스트로 바로 가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="짐꾸림 홈">
+        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg></span>
+        <span class="brand-name">짐꾸림<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="#packing" class="nav-link is-current" aria-current="page">체크리스트</a>
+        <button type="button" class="nav-link" data-action="recommend">준비물 추천</button>
+        <button type="button" class="nav-link" data-action="help">이용 안내</button>
+      </nav>
+      <button type="button" class="button button-primary new-trip-button" data-action="new-trip"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>새 여행 만들기</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#icon-plane"/></svg> A LITTLE PREP, A GREAT TRIP</p>
+        <h1 id="hero-title">챙기는 건 가볍게,<br>떠나는 건 <span>설레게.</span></h1>
+        <p class="hero-description">놓친 준비물 없이, 가벼운 마음으로.<br>나만의 여행 체크리스트를 만들어 보세요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/packing-illustration.svg" alt="" width="560" height="320">
+      </div>
+      <span class="hero-caption">ALL YOU NEED IS A LITTLE ADVENTURE</span>
+    </section>
+
+    <section class="trip-strip" aria-labelledby="trip-title">
+      <div class="trip-overview">
+        <div class="trip-icon"><svg class="icon" aria-hidden="true"><use href="#icon-plane"/></svg></div>
+        <div class="trip-context">
+          <div class="trip-title-row"><h2 id="trip-title">나의 첫 여행</h2><span id="trip-badge" class="trip-badge">국내 여행</span></div>
+          <div id="trip-meta" class="trip-meta"><span>여행지를 정해 보세요</span></div>
+        </div>
+      </div>
+      <div class="trip-controls">
+        <label class="visually-hidden" for="trip-select">내 여행 선택</label>
+        <select id="trip-select" class="trip-select"><option>나의 첫 여행</option></select>
+        <button type="button" class="button button-secondary" data-action="edit-trip"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>여행 설정</button>
+      </div>
+    </section>
+
+    <section id="packing" class="packing-section" aria-labelledby="packing-title">
+      <div class="workspace-heading">
+        <div><p class="section-kicker">MY PACKING LIST</p><h2 id="packing-title">하나씩 챙겨볼까요?</h2></div>
+        <div class="save-indicator"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg><span id="save-status" role="status">이 브라우저에 자동 저장돼요</span></div>
+      </div>
+      <div class="workspace">
+        <aside class="category-panel" aria-label="준비물 분류">
+          <div class="panel-label">카테고리 <span id="category-total" class="subtle-count">0</span></div>
+          <nav id="category-nav" class="category-nav" aria-label="준비물 카테고리"></nav>
+          <button type="button" class="recommend-button" data-action="recommend"><span class="recommend-symbol"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg></span><span><strong>내 여행에 맞게</strong><small>준비물 추천받기</small></span><svg class="icon recommend-plus"><use href="#icon-plus"/></svg></button>
+          <div class="little-note"><svg class="icon" aria-hidden="true"><use href="#icon-sun"/></svg><p>가벼운 가방,<br>가득한 추억.</p><span>HAVE A LOVELY TRIP!</span></div>
+        </aside>
+
+        <div class="checklist-panel">
+          <div class="list-toolbar">
+            <div class="filter-tabs" role="group" aria-label="준비 상태 필터">
+              <button type="button" id="filter-all" data-filter="all" class="filter-tab is-active" aria-pressed="true">전체</button>
+              <button type="button" id="filter-remaining" data-filter="remaining" class="filter-tab" aria-pressed="false">챙길 것</button>
+              <button type="button" id="filter-packed" data-filter="packed" class="filter-tab" aria-pressed="false">챙긴 것</button>
+            </div>
+            <button type="button" class="button button-primary add-item-button" data-action="add-item"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>준비물 추가</button>
+          </div>
+          <div class="search-row">
+            <label class="search-field" for="search-input"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><span class="visually-hidden">준비물 검색</span><input type="search" id="search-input" placeholder="어떤 준비물을 찾으세요?" maxlength="100" autocomplete="off"></label>
+            <span id="result-count" class="result-count" aria-live="polite"></span>
+          </div>
+          <div id="checklist-groups" class="checklist-groups"></div>
+          <div id="empty-state" hidden></div>
+          <button type="button" class="add-more-button" data-action="add-item"><svg class="icon" aria-hidden="true"><use href="#icon-plus"/></svg>더 챙길 준비물이 있나요?</button>
+          <div class="list-bottom-actions"><button type="button" class="text-button" data-action="reset"><svg class="icon" aria-hidden="true"><use href="#icon-undo"/></svg>체크 다시 하기</button><button type="button" class="text-button" data-action="print"><svg class="icon" aria-hidden="true"><use href="#icon-print"/></svg>인쇄하기</button></div>
+        </div>
+
+        <aside class="summary-panel" aria-label="여행 준비 현황">
+          <section class="progress-card" aria-labelledby="progress-title">
+            <div class="card-heading"><h3 id="progress-title">여행 준비 현황</h3><span class="tiny-sticker">LET’S GO!</span></div>
+            <div id="progress-ring" class="progress-ring" style="--progress:0%"><div class="progress-ring-inner"><div class="progress-value"><span id="progress-percent">0</span><span class="percent-sign">%</span></div><span class="progress-label">차근차근 준비 중</span></div></div>
+            <p id="progress-message" class="progress-message">설레는 여행, 하나씩 준비해요.</p>
+            <div class="progress-stats"><div><strong id="packed-count">0</strong><span>챙겼어요</span></div><div><strong id="remaining-count">0</strong><span>남았어요</span></div><div><strong id="total-count">0</strong><span>전체</span></div></div>
+            <div class="progress-card-footer"><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg>하나씩 체크하면 마음도 가벼워져요</div>
+          </section>
+
+          <section class="essentials-card" aria-labelledby="essential-title">
+            <div class="card-heading"><h3 id="essential-title"><svg class="icon" aria-hidden="true"><use href="#icon-sparkles"/></svg>이것만은 꼭!</h3><span id="essential-count" class="essential-count">0</span></div>
+            <p>떠나기 전에 한 번 더 확인해요.</p>
+            <div id="essential-list" class="essential-list"></div>
+          </section>
+
+          <section class="memo-card" aria-labelledby="memo-title">
+            <h3 id="memo-title"><svg class="icon" aria-hidden="true"><use href="#icon-edit"/></svg>여행 메모</h3>
+            <label for="trip-note" class="visually-hidden">이번 여행에서 기억할 것</label>
+            <textarea id="trip-note" rows="3" maxlength="2000" placeholder="떠나기 전에 기억할 것,&#10;꼭 하고 싶은 일을 적어 보세요."></textarea>
+          </section>
+          <div class="backup-actions"><button type="button" class="text-button" data-action="export"><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg>백업 저장</button><button type="button" class="text-button" data-action="import">불러오기</button><button type="button" class="text-button" data-action="copy"><svg class="icon" aria-hidden="true"><use href="#icon-copy"/></svg>목록 복사</button></div>
+        </aside>
+      </div>
+    </section>
+    <section class="closing-note" aria-label="여행 응원"><span class="closing-line"></span><svg class="icon" aria-hidden="true"><use href="#icon-plane"/></svg><p>준비는 여기까지, 이제 좋은 추억을 담아오세요.</p><span class="closing-line"></span></section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="./"><svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>짐꾸림<span class="brand-dot">.</span></a><p>여행의 설렘을 챙기는 가장 쉬운 방법.</p><button type="button" class="text-button" data-action="help">저장 및 이용 안내</button><span class="footer-wordmark">MADE FOR YOUR NEXT TRIP</span></div></footer>
+  <div id="dialog-root"></div>
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite" aria-atomic="true"></div>
+  <input id="import-file" type="file" accept=".json,application/json" hidden>
+  <noscript><div class="noscript-notice">짐꾸림을 사용하려면 브라우저의 JavaScript를 켜 주세요. 준비물 체크와 자동 저장에 사용합니다.</div></noscript>
+</body>
+</html>
